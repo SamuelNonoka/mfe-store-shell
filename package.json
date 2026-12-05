@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@module-federation/vite": "^1.12.2",
+    "@module-federation/vite": "^1.25.3",
     "@types/node": "^26.6.11",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"

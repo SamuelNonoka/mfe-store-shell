@@ -1,0 +1,31 @@
+# Sobe os MFEs consumidores (remotes) e o shell.
+# Uso: docker compose up --build  ->  http://localhost:3000
+services:
+  catalog-vue:
+    build:
+      context: ../mfe-store-catolog-vue
+      args:
+        PUBLIC_URL: http://localhost:3001
+    ports:
+      - "3001:80"
+
+  cart-react:
+    build:
+      context: ../mfe-store-cart-react
+      args:
+        PUBLIC_URL: http://localhost:3002
+    ports:
+      - "3002:80"
+
+  shell:
+    build:
+      context: .
+      args:
+        # URLs acessadas pelo navegador, não pela rede interna do compose
+        MFE_STORE_CATOLOG_VUE_URL: http://localhost:3001
+        MFE_STORE_CART_REACT_URL: http://localhost:3002
+    ports:
+      - "3000:80"
+    depends_on:
+      - catalog-vue
+      - cart-react
