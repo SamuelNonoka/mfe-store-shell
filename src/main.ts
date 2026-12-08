@@ -1,8 +1,5 @@
-import {
-  createCartStore,
-  CART_EVENTS,
-  type MountFn,
-} from "@mfe-store/contracts";
+import { createCartStore, type MountFn } from "@mfe-store/contracts";
+import "./style.css";
 
 // 1. uma única store para toda a página
 const store = createCartStore();
@@ -10,15 +7,11 @@ const store = createCartStore();
 // 2. o próprio shell também consome a store
 const count = document.getElementById("count")!;
 store.subscribe(() => {
-  count.textContent = String(store.get().items.reduce((n, i) => n + i.qty, 0));
+  const n = store.get().items.reduce((sum, i) => sum + i.qty, 0);
+  count.textContent = `${n} ${n === 1 ? "item" : "itens"}`;
 });
 
-// 3. eventos para notificações pontuais
-window.addEventListener(CART_EVENTS.itemAdded, (e) => {
-  console.log("[shell] item adicionado", (e as CustomEvent).detail);
-});
-
-// 4. carrega cada remote isolado, com fallback se falhar
+// 3. carrega cada remote isolado, com fallback se falhar
 async function load(
   name: string,
   loader: () => Promise<{ mount?: MountFn; default?: { mount?: MountFn } }>,

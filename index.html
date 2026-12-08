@@ -1,18 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mfe-store-shell</title>
+    <title>mfe-loja</title>
   </head>
-  <body>
-    <header>
-      Loja demo — itens no carrinho: <strong id="count">0</strong>
+  <body class="min-h-screen bg-page font-sans text-[15px]/normal text-ink">
+    <header class="border-b border-line bg-white">
+      <div
+        class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4"
+      >
+        <a
+          href="/"
+          class="flex items-center gap-2.5 text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span
+            class="flex size-9 items-center justify-center rounded-[10px] bg-accent font-display font-bold text-white"
+            aria-hidden="true"
+            >m</span
+          >
+          <span class="font-display text-xl font-bold">mfe-loja</span>
+        </a>
+        <div class="flex items-center gap-2 text-sm">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="20" r="1.4" />
+            <circle cx="18" cy="20" r="1.4" />
+            <path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6" />
+          </svg>
+          <span class="sr-only">Itens no carrinho:</span>
+          <span id="count" class="font-semibold" aria-live="polite">0 itens</span>
+        </div>
+      </div>
     </header>
-    <main style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
-      <div id="vue-root">Carregando catálogo…</div>
-      <div id="react-root">Carregando carrinho…</div>
+    <main
+      class="mx-auto flex max-w-[1200px] flex-wrap items-start gap-8 px-6 pt-8 pb-12"
+    >
+      <div id="vue-root" class="min-w-0 grow-999 basis-[560px] text-muted">
+        Carregando catálogo…
+      </div>
+      <div id="react-root" class="min-w-0 grow basis-80 text-muted">
+        Carregando carrinho…
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
