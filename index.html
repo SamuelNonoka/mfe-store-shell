@@ -12,6 +12,7 @@
         class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4"
       >
         <a
+          id="home-link"
           href="/"
           class="flex items-center gap-2.5 text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
@@ -46,11 +47,20 @@
     <main
       class="mx-auto flex max-w-[1200px] flex-wrap items-start gap-8 px-6 pt-8 pb-12"
     >
-      <div id="vue-root" class="min-w-0 grow-999 basis-[560px] text-muted">
-        Carregando catálogo…
+      <div id="home-view" class="contents">
+        <div id="vue-root" class="min-w-0 grow-999 basis-[560px] text-muted">
+          Carregando catálogo…
+        </div>
+        <div id="react-root" class="min-w-0 grow basis-80 text-muted">
+          Carregando carrinho…
+        </div>
       </div>
-      <div id="react-root" class="min-w-0 grow basis-80 text-muted">
-        Carregando carrinho…
+      <div
+        id="checkout-root"
+        hidden
+        class="w-full min-w-0 text-muted"
+      >
+        Carregando checkout…
       </div>
     </main>
     <script type="module" src="/src/main.ts"></script>

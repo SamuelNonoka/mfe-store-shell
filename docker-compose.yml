@@ -17,6 +17,14 @@ services:
     ports:
       - "3002:80"
 
+  checkout-react:
+    build:
+      context: ../mfe-store-checkout-react
+      args:
+        PUBLIC_URL: http://localhost:3003
+    ports:
+      - "3003:80"
+
   shell:
     build:
       context: .
@@ -24,8 +32,10 @@ services:
         # URLs acessadas pelo navegador, não pela rede interna do compose
         MFE_STORE_CATOLOG_VUE_URL: http://localhost:3001
         MFE_STORE_CART_REACT_URL: http://localhost:3002
+        MFE_STORE_CHECKOUT_REACT_URL: http://localhost:3003
     ports:
       - "3000:80"
     depends_on:
       - catalog-vue
       - cart-react
+      - checkout-react

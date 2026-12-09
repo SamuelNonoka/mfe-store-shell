@@ -6,6 +6,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const mfeStoreCatalogVueUrl = env.MFE_STORE_CATOLOG_VUE_URL;
   const mfeStoreCartReactUrl = env.MFE_STORE_CART_REACT_URL;
+  const mfeStoreCheckoutReactUrl = env.MFE_STORE_CHECKOUT_REACT_URL;
 
   return {
     server: { port: 3000 },
@@ -24,6 +25,11 @@ export default defineConfig(({ mode }) => {
             type: "module",
             name: "mfe_store_cart_react",
             entry: `${mfeStoreCartReactUrl}/remoteEntry.js`,
+          },
+          mfe_store_checkout_react: {
+            type: "module",
+            name: "mfe_store_checkout_react",
+            entry: `${mfeStoreCheckoutReactUrl}/remoteEntry.js`,
           },
         },
       }),
